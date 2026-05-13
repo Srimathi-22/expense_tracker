@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav>
+        <h1>💰 Expense Tracker</h1>
+        <div>
+            <span>👋 {{ user.username }}</span>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <!-- Summary Cards -->
+        <div class="summary-cards">
+            <div class="card income">
+                <h3 style="font-family: 'Times New Roman', serif;">Total Income</h3>
+                <p>₹{{ total_income }}</p>
+            </div>
+            <div class="card expense">
+                <h3 style="font-family: 'Times New Roman', serif;">Total Expense</h3>
+                <p>₹{{ total_expense }}</p>
+            </div>
+            <div class="card balance">
+                <h3 style="font-family: 'Times New Roman', serif;">Balance</h3>
+                <p>₹{{ balance }}</p>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- Add Expense Form -->
+            <div class="add-form">
+                <h2>Add Transaction</h2>
+                <input type="text" id="title" placeholder="Title" required>
+                <input type="number" id="amount" placeholder="Amount" required>
+                <select id="type">
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+                <select id="category">
+                    <option value="food">🍔 Food</option>
+                    <option value="transport">🚗 Transport</option>
+                    <option value="shopping">🛍️ Shopping</option>
+                    <option value="entertainment">🎬 Entertainment</option>
+                    <option value="health">💊 Health</option>
+                    <option value="salary">💼 Salary</option>
+                    <option value="other">📦 Other</option>
+                </select>
+                <input type="date" id="date" required>
+                <button onclick="addExpense()">Add Transaction</button>
+            </div>
+
+            <!-- Chart -->
+            <div class="chart-container">
+                <h2>Overview</h2>
+                <canvas id="myChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Transactions List -->
+        <div class="transactions">
+            <h2>Recent Transactions</h2>
+            {% if expenses %}
+                {% for expense in expenses %}
+                <div class="transaction-item {{ expense.type }}">
+                    <div class="transaction-info">
+                        <h4>{{ expense.title }}</h4>
+                        <p>{{ expense.category }} • {{ expense.date }}</p>
+                    </div>
+                    <div class="transaction-amount">
+                        <span class="{{ expense.type }}">
+                            {% if expense.type == "income" %}+{% else %}-{% endif %}
+                            ₹{{ expense.amount }}
+                        </span>
+                        <button class="delete-btn" onclick="deleteExpense({{ expense.id }})">🗑️</button>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="empty">No transactions yet! Add one above 👆</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        const ctx = document.getElementById('myChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Income', 'Expense'],
+                datasets: [{
+                    data: [{{ total_income }}, {{ total_expense }}],
+                    backgroundColor: ['#00b894', '#e94560'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        labels: { color: 'white' }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

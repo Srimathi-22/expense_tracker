@@ -1,0 +1,410 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --primary: #00ff88;
+    --primary-dark: #00cc6a;
+    --blue: #0a1628;
+    --blue-mid: #0d2137;
+    --blue-light: #112d4e;
+    --silver: #c0c0c0;
+    --silver-light: #e8e8e8;
+    --danger: #ff4757;
+    --warning: #ffd700;
+    --text: #e0f7ff;
+    --text-light: #8ab4c9;
+    --border: rgba(0, 255, 136, 0.2);
+    --glow: 0 0 20px rgba(0, 255, 136, 0.3);
+    --glow-strong: 0 0 40px rgba(0, 255, 136, 0.5);
+}
+
+body {
+    font-family: 'Rajdhani', sans-serif;
+    background: var(--blue);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ── Sparkles Canvas ── */
+#sparkles {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ── Auth Pages ── */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+}
+
+.auth-card {
+    background: rgba(13, 33, 55, 0.85);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 48px 40px;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: var(--glow), inset 0 0 60px rgba(0,255,136,0.03);
+    backdrop-filter: blur(20px);
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-card::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: conic-gradient(transparent, rgba(0,255,136,0.05), transparent 30%);
+    animation: rotate 6s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.auth-card h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.6rem;
+    color: var(--primary);
+    margin-bottom: 6px;
+    text-align: center;
+    text-shadow: var(--glow);
+    position: relative;
+    z-index: 1;
+}
+
+.auth-card h2 {
+    font-size: 1rem;
+    color: var(--text-light);
+    text-align: center;
+    margin-bottom: 32px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 1;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 13px 18px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: rgba(0,255,136,0.04);
+    color: var(--text);
+    font-size: 0.95rem;
+    font-family: 'Rajdhani', sans-serif;
+    outline: none;
+    transition: all 0.3s;
+    position: relative;
+    z-index: 1;
+}
+
+.auth-card input:focus {
+    border-color: var(--primary);
+    background: rgba(0,255,136,0.08);
+    box-shadow: var(--glow);
+}
+
+.auth-card input::placeholder { color: var(--text-light); }
+
+.auth-card button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #00ff88, #00cc6a);
+    border: none;
+    border-radius: 10px;
+    color: #0a1628;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: 'Orbitron', sans-serif;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: all 0.3s;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 1;
+}
+
+.auth-card button:hover {
+    box-shadow: var(--glow-strong);
+    transform: translateY(-2px);
+}
+
+.switch { color: var(--text-light); text-align: center; font-size: 0.9rem; position: relative; z-index: 1; }
+.switch a { color: var(--primary); text-decoration: none; font-weight: 600; }
+
+.error {
+    color: var(--danger);
+    background: rgba(255,71,87,0.1);
+    border: 1px solid rgba(255,71,87,0.3);
+    border-radius: 8px;
+    padding: 10px 16px;
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* ── Navbar ── */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    background: rgba(13,33,55,0.9);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 0 30px rgba(0,255,136,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(20px);
+}
+
+nav h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.2rem;
+    color: var(--primary);
+    text-shadow: var(--glow);
+    letter-spacing: 2px;
+}
+
+.nav-right { display: flex; align-items: center; gap: 16px; }
+nav span { color: var(--text-light); font-size: 0.95rem; }
+
+nav a {
+    color: #0a1628;
+    background: linear-gradient(135deg, #ff4757, #ff3742);
+    text-decoration: none;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 1px;
+    transition: all 0.3s;
+}
+
+nav a:hover { box-shadow: 0 0 20px rgba(255,71,87,0.4); transform: translateY(-1px); }
+
+/* ── Dashboard ── */
+.dashboard-container {
+    padding: 32px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* Summary Cards */
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.card {
+    background: rgba(13,33,55,0.8);
+    border-radius: 16px;
+    padding: 28px;
+    border: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    filter: blur(30px);
+    opacity: 0.3;
+}
+
+.card.income::after { background: #00ff88; }
+.card.expense::after { background: #ff4757; }
+.card.balance::after { background: #0088ff; }
+
+.card:hover { transform: translateY(-4px); box-shadow: var(--glow); }
+
+.card h3 {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.card p { font-size: 2rem; font-weight: 700; font-family: 'Orbitron', sans-serif; }
+.card.income p { color: var(--primary); text-shadow: var(--glow); }
+.card.expense p { color: var(--danger); text-shadow: 0 0 20px rgba(255,71,87,0.3); }
+.card.balance p { color: #00aaff; text-shadow: 0 0 20px rgba(0,170,255,0.3); }
+
+/* Main Content */
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+/* Add Form */
+.add-form {
+    background: rgba(13,33,55,0.8);
+    border-radius: 16px;
+    padding: 28px;
+    border: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+}
+
+.add-form h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    color: var(--primary);
+    letter-spacing: 2px;
+    text-shadow: var(--glow);
+}
+
+.add-form input,
+.add-form select {
+    width: 100%;
+    padding: 11px 16px;
+    margin-bottom: 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: rgba(0,255,136,0.04);
+    color: var(--text);
+    font-size: 0.95rem;
+    font-family: 'Rajdhani', sans-serif;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.add-form input:focus,
+.add-form select:focus {
+    border-color: var(--primary);
+    box-shadow: var(--glow);
+    background: rgba(0,255,136,0.08);
+}
+
+.add-form select option { background: var(--blue-mid); }
+
+.add-form button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #00ff88, #00cc6a);
+    border: none;
+    border-radius: 8px;
+    color: #0a1628;
+    font-size: 0.9rem;
+    font-weight: 700;
+    font-family: 'Orbitron', sans-serif;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: all 0.3s;
+}
+
+.add-form button:hover {
+    box-shadow: var(--glow-strong);
+    transform: translateY(-2px);
+}
+
+/* Chart */
+.chart-container {
+    background: rgba(13,33,55,0.8);
+    border-radius: 16px;
+    padding: 28px;
+    border: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+}
+
+.chart-container h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    color: var(--primary);
+    letter-spacing: 2px;
+    text-shadow: var(--glow);
+}
+
+/* Transactions */
+.transactions {
+    background: rgba(13,33,55,0.8);
+    border-radius: 16px;
+    padding: 28px;
+    border: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+}
+
+.transactions h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    color: var(--primary);
+    letter-spacing: 2px;
+    text-shadow: var(--glow);
+}
+
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    background: rgba(0,255,136,0.03);
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+}
+
+.transaction-item:hover {
+    background: rgba(0,255,136,0.07);
+    box-shadow: var(--glow);
+    transform: translateX(4px);
+}
+
+.transaction-info h4 { font-size: 0.95rem; margin-bottom: 4px; color: var(--text); font-weight: 600; }
+.transaction-info p { color: var(--text-light); font-size: 0.82rem; letter-spacing: 0.5px; }
+
+.transaction-amount { display: flex; align-items: center; gap: 12px; }
+.transaction-amount span { font-weight: 700; font-size: 1rem; font-family: 'Orbitron', sans-serif; }
+
+.income { color: var(--primary); text-shadow: var(--glow); }
+.expense { color: var(--danger); }
+
+.delete-btn {
+    background: rgba(255,71,87,0.1);
+    border: 1px solid rgba(255,71,87,0.3);
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: all 0.3s;
+}
+
+.delete-btn:hover { background: rgba(255,71,87,0.25); box-shadow: 0 0 15px rgba(255,71,87,0.3); }
+
+.empty { color: var(--text-light); text-align: center; padding: 30px; font-size: 0.95rem; letter-spacing: 1px; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--blue); }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
